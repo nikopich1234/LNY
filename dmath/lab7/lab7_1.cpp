@@ -1,5 +1,4 @@
 #include <iostream>
-#include <windows.h>
 #include "List.h"
 using namespace std;
 
@@ -75,7 +74,6 @@ void printPath(int finish) {
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
 
     int choice, start, finish;
     cout << "1 - шлях між двома вершинами\n";

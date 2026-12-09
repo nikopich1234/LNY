@@ -1,7 +1,7 @@
 #include "List.h"
 #include <string>
 
-const int n = 8;
+const int n = 11;
 vector<vector<int>> matrix(n+1, vector<int>(n+1, 0));
 vector<bool> visited(n+1, false);
 vector<int> dfsnumber(n+1, 0);
@@ -134,18 +134,32 @@ void bfsIterative(int start){
     }
 }
 
+bool check(){
+    for(int i = 1; i <= n; i++){
+        for(int j = i + 1; j <= n; j++){
+            if(matrix[i][j] != matrix[j][i]){
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 int main(){
     int start = 1;
 
     vector<pair<int, int>> edges = {
-        {1,2}, {1,3}, {1,4}, {1,7}, {1,8},
-        {2,7}, {2,8}, {7,8},
-        {4,5}, {4,6}, {5,6}
+        {1,2}, {1,3}, {1,4}, {2,5}, {2,6}, {3,4}, {3,6}, {4,8}, {4,7}, {6,7}, {6,9}, {6,10}, {6,11}
     };
 
     for(auto& e : edges){
         matrix[e.first][e.second] = 1;
         matrix[e.second][e.first] = 1;
+    }
+
+    if(!check()){
+        cout << "matrix is not symetric\n";
+        return -1;
     }
 
     cout << "Matrix:\n";

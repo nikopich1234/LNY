@@ -1,5 +1,4 @@
 #include <iostream>
-#include <windows.h>
 #include "List.h"
 using namespace std;
 
@@ -57,8 +56,6 @@ void printPath(int from, int to) {
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
-
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             if (i != j) p[i][j] = i + 1;
